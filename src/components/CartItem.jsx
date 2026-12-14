@@ -1,34 +1,21 @@
-export default function CartItem({ line, onChangeQty, onRemove }) {
-  const noteText = line.note || "";
-
+// One row in the cart. It shows data and reports button clicks upward; it owns no state.
+function CartItem({ line, onChangeQty, onRemove }) {
+  const { item, qty } = line
   return (
-    <li className="cart-item">
+    <li className="cart-line">
       <div>
-        <strong>{line.item.name}</strong>
-        <p className="muted">RM {line.item.price.toFixed(2)} each</p>
-        {noteText && (
-          <p
-            style={{ fontStyle: "italic", fontSize: "0.85rem", color: "#666" }}
-          >
-            Note: "{noteText}"
-          </p>
-        )}
+        <p className="cart-name">{item.name}</p>
+        <p className="muted">RM {item.price.toFixed(2)} each</p>
       </div>
-      <div className="qty-controls">
-        <button onClick={() => onChangeQty(line.item.id, -1, noteText)}>
-          -
-        </button>
-        <span>{line.qty}</span>
-        <button onClick={() => onChangeQty(line.item.id, 1, noteText)}>
-          +
-        </button>
-        <button
-          onClick={() => onRemove(line.item.id, noteText)}
-          className="btn-danger"
-        >
-          &times;
-        </button>
+      <div className="qty">
+        <button type="button" aria-label={`Remove one ${item.name}`} onClick={() => onChangeQty(item.id, -1)}>−</button>
+        <span>{qty}</span>
+        <button type="button" aria-label={`Add one ${item.name}`} onClick={() => onChangeQty(item.id, 1)}>+</button>
       </div>
+      <p className="line-total">RM {(item.price * qty).toFixed(2)}</p>
+      <button type="button" className="link danger" onClick={() => onRemove(item.id)}>Remove</button>
     </li>
-  );
+  )
 }
+
+export default CartItem

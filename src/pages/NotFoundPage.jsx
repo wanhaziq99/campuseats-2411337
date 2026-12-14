@@ -1,13 +1,12 @@
-import { Link } from "react-router";
+import { Link } from 'react-router'
 
-export default function NotFoundPage() {
+function NotFoundPage() {
   return (
-    <div className="card">
-      <h2>404</h2>
-      <p>No page here.</p>
-      <Link to="/" className="btn">
-        Back to Home
-      </Link>
-    </div>
-  );
+    <section>
+      <h2 className="section-title">Page not found</h2>
+      <p className="muted">That page does not exist. <Link to="/">Go to the home page</Link></p>
+    </section>
+  )
 }
+
+export default NotFoundPage

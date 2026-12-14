@@ -1,40 +1,21 @@
-import { useState } from "react";
+import MenuItemCard from './MenuItemCard.jsx'
+import { useCart } from '../hooks/useCart.js'
 
-export default function MenuList({ items, onAdd }) {
-  const [notes, setNotes] = useState({});
+// MenuList gets addToCart from context instead of an onAdd prop.
+function MenuList({ items }) {
+  const { addToCart } = useCart()
 
-  function handleNoteChange(itemId, val) {
-    setNotes((prev) => ({ ...prev, [itemId]: val }));
-  }
-
-  function handleAdd(item) {
-    const itemNote = notes[item.id] || "";
-    onAdd(item, itemNote);
-    // Clear input field after adding item to cart
-    setNotes((prev) => ({ ...prev, [item.id]: "" }));
+  if (items.length === 0) {
+    return <p className="muted">No items on this menu yet.</p>
   }
 
   return (
-    <div className="menu-grid">
+    <div className="grid">
       {items.map((item) => (
-        <div key={item.id} className="card menu-card">
-          <h3>{item.name}</h3>
-          <p className="muted">{item.description}</p>
-          <p className="price">RM {item.price.toFixed(2)}</p>
-
-          <input
-            type="text"
-            placeholder="Special instructions (e.g., Less spicy)"
-            value={notes[item.id] || ""}
-            onChange={(e) => handleNoteChange(item.id, e.target.value)}
-            style={{ width: "100%", marginBottom: "0.5rem", padding: "0.4rem" }}
-          />
-
-          <button className="btn" onClick={() => handleAdd(item)}>
-            Add to Cart
-          </button>
-        </div>
+        <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
       ))}
     </div>
-  );
+  )
 }
+
+export default MenuList
