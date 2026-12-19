@@ -1,12 +1,13 @@
-// src/pages/VendorPage.jsx
 import { Link, useParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
+import { useCart } from "../hooks/useCart.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function VendorPage() {
   const { id } = useParams();
   const { vendor, menu, loading, error } = useVendor(id);
+  const { addToCart } = useCart();
 
   if (loading) return <Loading />;
   if (error) {
@@ -22,7 +23,12 @@ function VendorPage() {
     );
   }
 
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }));
+  const items = menu.map((item) => ({
+    ...item,
+    vendorId: vendor.id,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }));
 
   return (
     <section>
@@ -33,7 +39,7 @@ function VendorPage() {
       <p className="muted">
         {vendor.location} {vendor.openHours}
       </p>
-      <MenuList items={items} />
+      <MenuList items={items} onAdd={addToCart} />
     </section>
   );
 }

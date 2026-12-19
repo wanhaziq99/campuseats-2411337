@@ -11,7 +11,6 @@ const MAHALLAHS = [
   "Zubair",
 ];
 
-// Validation lives in a plain function so it is easy to test and to read.
 function validate(values) {
   const errors = {};
   if (values.name.trim().length < 3)
@@ -25,13 +24,13 @@ function validate(values) {
   return errors;
 }
 
-// A CONTROLLED form: every input's value comes from state, and every change updates state.
 function CheckoutForm({ defaultName = "", onPlaceOrder }) {
-  const [form, setForm] = useState({
+  const [values, setValues] = useState({
     name: defaultName,
     mahallah: "",
     pickupTime: "12:30",
   });
+  const [errors, setErrors] = useState({});
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -39,7 +38,7 @@ function CheckoutForm({ defaultName = "", onPlaceOrder }) {
   }
 
   function handleSubmit(event) {
-    event.preventDefault(); // stop the browser reloading the page
+    event.preventDefault();
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length === 0) {
