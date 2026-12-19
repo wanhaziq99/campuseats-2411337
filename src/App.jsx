@@ -1,20 +1,22 @@
+import { lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { AuthProvider } from "./context/AuthProvider.jsx";
 import { CartProvider } from "./context/CartProvider.jsx";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import RoleRoute from "./components/RoleRoute.jsx"; // 1. new import
+import RoleRoute from "./components/RoleRoute.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import VendorPage from "./pages/VendorPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
-import BecomeVendorPage from "./pages/BecomeVendorPage.jsx"; // 1. new import
-import DashboardPage from "./pages/DashboardPage.jsx"; // 1. new import
-import AdminPage from "./pages/AdminPage.jsx"; // 1. new import
+import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
-import SeedPage from "./pages/SeedPage.jsx";
+
+const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
+const AdminPage = lazy(() => import("./pages/AdminPage.jsx"));
+const SeedPage = lazy(() => import("./pages/SeedPage.jsx"));
 
 function App() {
   return (
@@ -32,14 +34,10 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
-                <Route
-                  path="become-vendor"
-                  element={<BecomeVendorPage />}
-                />{" "}
-                {/* 2. inside ProtectedRoute */}
+                <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
 
-              {/* 3. Role-guarded routes after ProtectedRoute */}
+              {/* Role-guarded routes after ProtectedRoute */}
               <Route element={<RoleRoute roles={["vendor"]} />}>
                 <Route path="dashboard" element={<DashboardPage />} />
               </Route>
